@@ -1,4 +1,4 @@
-function selectAllPhotos() {
+function selectAllInView() {
     const viewablePhotos = document.querySelectorAll('div.QcpS9c.ckGgle');
     const lastPhoto = viewablePhotos[viewablePhotos.length - 1];
 
@@ -14,13 +14,11 @@ function selectAllPhotos() {
     return checkedItems;
 }
 
-function runAsync() {
-    function loop() {
-        const checkedItems = selectAllPhotos();
-        if (checkedItems > 0) {
-            setTimeout(loop, 500); // wait 100ms before next loop
-        }
+function loop() {
+    const checkedItems = selectAllInView();
+    if (checkedItems > 0) {
+        setTimeout(loop, 500);
     }
-
-    loop(); // kick off
 }
+
+loop();
