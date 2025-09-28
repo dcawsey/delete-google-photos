@@ -1,11 +1,11 @@
 function selectAllInView() {
-    const viewablePhotos = document.querySelectorAll('div.QcpS9c.ckGgle');
-    const lastPhoto = viewablePhotos[viewablePhotos.length - 1];
+    const photosInView = document.querySelectorAll('div.QcpS9c.ckGgle');
+    const lastPhoto = photosInView[photosInView.length - 1];
 
     let checkedItems = 0;
-    viewablePhotos.forEach((element) => {
-        if (element.ariaChecked === 'false') {
-            element.click();
+    photosInView.forEach((photo) => {
+        if (photo.ariaChecked === 'false') {
+            photo.click();
             checkedItems++;
         }
     });
